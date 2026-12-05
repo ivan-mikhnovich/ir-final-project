@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="864" height="263" preserveAspectRatio="xMinYMin meet" viewBox="0 0 864 263" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>Качество и время трёх посылок</title>
+	<desc>Публичный nDCG@10 и время расчёта полного теста VK MARCO на CPU или RTX 3090.</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="864" height="263"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-263)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="864" height="263" rx="14" ry="14" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(96%,98%,99%); fill-rule: evenodd;"/>
+			<text x="18" y="235" style="font-family: DejaVu Sans, Arial, sans-serif; font-weight: bold; font-size: 14px;fill: rgb(28%,38%,47%); stroke:none;" transform="translate(0,470) scale(1,-1)">Метод</text>
+			<text x="180" y="235" style="font-family: DejaVu Sans, Arial, sans-serif; font-weight: bold; font-size: 15px;fill: rgb(6%,17%,37%); stroke:none;" transform="translate(0,470) scale(1,-1)">Публичный nDCG@10</text>
+			<text x="659.14404296875" y="235" style="font-family: DejaVu Sans, Arial, sans-serif; font-weight: bold; font-size: 15px;fill: rgb(6%,17%,37%); stroke:none;" transform="translate(0,470) scale(1,-1)">Время до записи CSV</text>
+			<path d="M 180,56 L 180,203 Z" style="stroke: rgb(85%,89%,93%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<text x="165.52734375" y="36" style="font-family: DejaVu Sans, Arial, sans-serif; font-size: 13px;fill: rgb(28%,38%,47%); stroke:none;" transform="translate(0,72) scale(1,-1)">0,58</text>
+			<path d="M 273.333333,56 L 273.333333,203 Z" style="stroke: rgb(85%,89%,93%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<text x="258.8606770833334" y="36" style="font-family: DejaVu Sans, Arial, sans-serif; font-size: 13px;fill: rgb(28%,38%,47%); stroke:none;" transform="translate(0,72) scale(1,-1)">0,60</text>
+			<path d="M 366.666667,56 L 366.666667,203 Z" style="stroke: rgb(85%,89%,93%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<text x="352.19401041666686" y="36" style="font-family: DejaVu Sans, Arial, sans-serif; font-size: 13px;fill: rgb(28%,38%,47%); stroke:none;" transform="translate(0,72) scale(1,-1)">0,62</text>
+			<path d="M 460,56 L 460,203 Z" style="stroke: rgb(85%,89%,93%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<text x="445.5273437500003" y="36" style="font-family: DejaVu Sans, Arial, sans-serif; font-size: 13px;fill: rgb(28%,38%,47%); stroke:none;" transform="translate(0,72) scale(1,-1)">0,64</text>
+			<path d="M 553.333333,56 L 553.333333,203 Z" style="stroke: rgb(85%,89%,93%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<text x="538.8606770833337" y="36" style="font-family: DejaVu Sans, Arial, sans-serif; font-size: 13px;fill: rgb(28%,38%,47%); stroke:none;" transform="translate(0,72) scale(1,-1)">0,66</text>
+			<path d="M 233.853333,55 L 233.853333,203 Z" style="stroke: rgb(59%,38%,23%); stroke-linecap: butt; stroke-width: 2; stroke-dasharray: 4, 3;"/>
+			<text x="18" y="172" style="font-family: DejaVu Sans, Arial, sans-serif; font-weight: bold; font-size: 17px;fill: rgb(30%,44%,58%); stroke:none;" transform="translate(0,344) scale(1,-1)">Magnum Opus</text>
+			<circle cx="249.58000000000044" cy="178" r="7" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(30%,44%,58%); fill-rule: evenodd;"/>
+			<text x="610.015625" y="172" style="font-family: DejaVu Sans, Arial, sans-serif; font-weight: bold; font-size: 18px;fill: rgb(30%,44%,58%); stroke:none;" transform="translate(0,344) scale(1,-1)">0,59491</text>
+			<text x="788.7001953125" y="174" style="font-family: DejaVu Sans, Arial, sans-serif; font-weight: bold; font-size: 17px;fill: rgb(6%,17%,37%); stroke:none;" transform="translate(0,348) scale(1,-1)">2 мин</text>
+			<text x="819.6015625" y="157" style="font-family: DejaVu Sans, Arial, sans-serif; font-size: 12px;fill: rgb(28%,38%,47%); stroke:none;" transform="translate(0,314) scale(1,-1)">CPU</text>
+			<text x="18" y="120" style="font-family: DejaVu Sans, Arial, sans-serif; font-weight: bold; font-size: 17px;fill: rgb(12%,33%,64%); stroke:none;" transform="translate(0,240) scale(1,-1)">Qwen + LoRA</text>
+			<circle cx="533.9200000000001" cy="126" r="7" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(12%,33%,64%); fill-rule: evenodd;"/>
+			<text x="610.015625" y="120" style="font-family: DejaVu Sans, Arial, sans-serif; font-weight: bold; font-size: 18px;fill: rgb(12%,33%,64%); stroke:none;" transform="translate(0,240) scale(1,-1)">0,65584</text>
+			<text x="741.53515625" y="122" style="font-family: DejaVu Sans, Arial, sans-serif; font-weight: bold; font-size: 17px;fill: rgb(6%,17%,37%); stroke:none;" transform="translate(0,244) scale(1,-1)">3 ч 30 мин</text>
+			<text x="785.7578125" y="105" style="font-family: DejaVu Sans, Arial, sans-serif; font-size: 12px;fill: rgb(28%,38%,47%); stroke:none;" transform="translate(0,210) scale(1,-1)">RTX 3090</text>
+			<text x="18" y="68" style="font-family: DejaVu Sans, Arial, sans-serif; font-weight: bold; font-size: 17px;fill: rgb(0%,48%,50%); stroke:none;" transform="translate(0,136) scale(1,-1)">CatBoost</text>
+			<circle cx="444.04000000000036" cy="74" r="7" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(0%,48%,50%); fill-rule: evenodd;"/>
+			<text x="610.015625" y="68" style="font-family: DejaVu Sans, Arial, sans-serif; font-weight: bold; font-size: 18px;fill: rgb(0%,48%,50%); stroke:none;" transform="translate(0,136) scale(1,-1)">0,63658</text>
+			<text x="743.12890625" y="70" style="font-family: DejaVu Sans, Arial, sans-serif; font-weight: bold; font-size: 17px;fill: rgb(6%,17%,37%); stroke:none;" transform="translate(0,140) scale(1,-1)">2 мин 12 с</text>
+			<text x="819.6015625" y="53" style="font-family: DejaVu Sans, Arial, sans-serif; font-size: 12px;fill: rgb(28%,38%,47%); stroke:none;" transform="translate(0,106) scale(1,-1)">CPU</text>
+			<path d="M 18,14 L 42,14 Z" style="stroke: rgb(59%,38%,23%); stroke-linecap: butt; stroke-width: 2; stroke-dasharray: 4, 3;"/>
+			<text x="49" y="9" style="font-family: DejaVu Sans, Arial, sans-serif; font-size: 14px;fill: rgb(28%,38%,47%); stroke:none;" transform="translate(0,18) scale(1,-1)">BM25F преподавателя: 0,59154</text>
+		</g>
+	</g>
+</svg>

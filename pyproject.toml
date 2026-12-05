@@ -1,0 +1,33 @@
+[project]
+name = "ir-final-project"
+version = "0.1.0"
+description = "Candidate reranking for the VK MARCO final project."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2,<3",
+    "numba>=0.61,<1",
+    "PyStemmer>=3,<4",
+]
+
+[dependency-groups]
+boost = [
+    "catboost==1.2.10",
+    "rapidfuzz==3.14.3",
+]
+
+qwen = [
+    "accelerate>=1.10,<2",
+    "peft>=0.17,<1",
+    "safetensors>=0.5,<1",
+    "torch>=2.8,<3",
+    "tqdm>=4.66,<5",
+    "transformers>=4.57,<5",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

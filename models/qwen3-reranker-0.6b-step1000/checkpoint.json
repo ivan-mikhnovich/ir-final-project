@@ -1,0 +1,12 @@
+{
+  "model_name": "Qwen/Qwen3-Reranker-0.6B",
+  "model_revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+  "epoch": 1,
+  "updates": 1000,
+  "max_length": 8192,
+  "true_token_id": 9693,
+  "false_token_id": 2152,
+  "adapter_model_sha256": "729d73283fcd274f768e28b073d4bbf3bfb30c68df0d03d50ec1bfa0cf6a1e58",
+  "adapter_config_sha256": "1f30a008aeca60e4d7d71d323b332e2f1f2240c36f04cc03a8dd07f50b0bae77",
+  "archived_training_pt_sha256": "2e76c4f0cf53a1755731a3015b7276a5da16fe8329376db1c266ca7eaef56292"
+}

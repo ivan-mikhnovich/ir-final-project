@@ -1,0 +1,22 @@
+{
+  "format": "vkmarco-catboost-gain-v1",
+  "fit_queries": 8667,
+  "fit_rows": 273506,
+  "sha256": {
+    "gain_rmse.cbm": "ff69ff8be3cbb0e4268c9519c8caec9ed1aa2932e6d307f87a2969d59ee25c0d",
+    "priors/host.npz": "eb9a7199453c9564b26abbfcd09b35105fae5597eef1d1ce42fc1fe6f9b5f502",
+    "priors/host_intent.npz": "10cd741e550ce616ecd9a68dfd8e9c6183628b2e1171ec51f8e241d30ad2d26c",
+    "priors/intent.npz": "8b14f916cf3ca0551209883fbea2cc1596edc1800f45164d9d3fd377ab9b64ee",
+    "priors/lead_te.npz": "4e3f3d793f1cc70ca7edb875fc38736999da7f0e4250aea1ee4069ee4465d400",
+    "priors/query_host_te.npz": "6b28b16000f09b11d2d071f0a1d876f0eed82306a8ca054d2fa53257f125eff9",
+    "priors/query_lead_te.npz": "341fec8b6afcf08d9fd3ce7dafe7fe3c020b9ceb5f859ec780fec0e3888a1f95",
+    "priors/query_title_te.npz": "7c72b015e87c31cceb86b7ce5e840d022d4765353ef01ebfa120d6e7c44083ae",
+    "priors/section.npz": "0da9ce81897550fe83d3e132aeff2297b87703951296e755c09f8685549d206c",
+    "priors/site.npz": "077998d86b0e9794d312f71527d56eca5526615e2b224f7dae9e3e0c1a1e73d5",
+    "priors/site_intent.npz": "6cda193042a476d2c141fd1f25bb35c5b7f820e9e99514f6c7d357d0f2a2b9e6",
+    "priors/site_section.npz": "d4693fdc390694ae4b6173d47c1bd9940ba5ae5d2c4296c60f70f0f1810465df",
+    "priors/title_te.npz": "4150331c91c595d2e87c1a2f3a924f7db64725402fe050e52e48e82d0a4a408b",
+    "priors/tld.npz": "fc39552df446b4898f8ba4c35bfe7ad0bb1e80b397c8c635d8ae3bf6ddd19fa4",
+    "priors/url_ext.npz": "1e5d23eafd9c19922af39dbb821ee7f859a3d1a7ab960d3502d7f52371c7b7b2"
+  }
+}

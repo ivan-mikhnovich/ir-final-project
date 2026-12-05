@@ -1,0 +1,72 @@
+{
+  "baseline_public": 0.59154,
+  "metric": "mean nDCG@10 by query; gain = 2^rel - 1",
+  "test": {"queries": 2000, "candidates": 63546},
+  "private_scores_as_of_2026_12_05": null,
+  "methods": {
+    "magnum": {
+      "public_ndcg": 0.59491,
+      "predict_s": 119.62,
+      "kaggle_ref": 58795827,
+      "csv_sha256": "d3bd13090e8331e060d1535aff7f430ea8a7a955d9548bf95f02a108e1860c58",
+      "submitted_date": "2026-11-23",
+      "timing": {
+        "hardware": "AMD Ryzen 9 5950X; 8 workers; CPU only",
+        "train_s_approx": 147,
+        "train_scope": "От создания последней ссылки на тестовый файл непосредственно перед отдельной командой обучения до записи JSON модели: 20:10:52.803–20:13:19.712 МСК, 25.11.2026. Оценка по меткам времени, не отдельный таймер процесса.",
+        "original_lexical_experiment_s": 186.46,
+        "original_scope": "Подготовка корпуса и кандидатов, подбор BM25F и смеси, оценка трёх вариантов, запись модели и CSV. Подготовка заняла 184.68 с; это не отдельный замер обучения Magnum.",
+        "predict_scope": "От запуска процесса с готовой моделью до завершения; чтение распакованного корпуса, расчёт тестовых скоров и запись CSV.",
+        "predict_peak_sampled_tree_pss_bytes": 1117527040
+      }
+    },
+    "qwen": {
+      "public_ndcg": 0.65584,
+      "predict_s": 12604.67,
+      "kaggle_ref": 58890295,
+      "csv_sha256": "bcc5df24e598c6967f96dde68fb18c8a8842017141c97363cb352c7bc41cad9d",
+      "submitted_date": "2026-11-25",
+      "timing": {
+        "hardware": "NVIDIA GeForce RTX 3090, 24 GiB",
+        "train_loop_to_step_1000_s": 20757.64,
+        "train_scope": "До 1000-го обновления от начала цикла первой эпохи; 8000 пар. Не включает подготовку токенов и загрузку модели. На шаге 1064 обучение остановилось из-за нехватки видеопамяти.",
+        "predict_scope": "От запуска процесса с локальными весами и готовым кэшем токенов до готового CSV. Не включает построение кэша. 29640 батчей, 187061188 значимых токенов.",
+        "predict_peak_torch_allocated_gpu_bytes": 1764756992,
+        "predict_gnu_time_maxrss_kib": 4919968
+      }
+    },
+    "boost": {
+      "public_ndcg": 0.63658,
+      "predict_s": 131.97,
+      "kaggle_ref": 58912165,
+      "csv_sha256": "33fd0f5b746cf13c14104ecefa0d25c5e4cea1a32a8eb13808bcb5e2b734fb66",
+      "submitted_date": "2026-11-25",
+      "timing": {
+        "hardware": "AMD Ryzen 9 5950X; 8 workers; CPU only",
+        "cold_train_recipe_s": 309.62,
+        "train_scope": "Холодный запуск архивной реализации того же CPU-рецепта с исходными данными: создание окружения, признаки, обучение на 8667 запросах, скоры на отложенных строках. Не только подгонка деревьев.",
+        "predict_scope": "Полный тест из распакованных исходных файлов, от запуска uv с опубликованными весами до записи CSV и выхода.",
+        "cold_train_recipe_gnu_time_maxrss_kib": 1969872,
+        "predict_gnu_time_maxrss_kib": 641736
+      }
+    }
+  },
+  "validation": {
+    "outer": {
+      "split_seed": 42, "development_queries": 11634, "holdout_queries": 2909, "holdout_candidates": 92285,
+      "ndcg": {"bm25f": 0.589623, "magnum_50_50": 0.594758, "magnum": 0.594996, "boost": 0.635970},
+      "paired_delta_ci95": {"magnum_minus_magnum_50_50": [-0.001581, 0.002064], "boost_minus_bm25f": [0.040511, 0.052215], "boost_minus_magnum": [0.035428, 0.046528]}
+    },
+    "qwen_inner_confirmation": {
+      "queries": 256, "candidates": 8180,
+      "ndcg": {"base": 0.627864, "qwen": 0.653743},
+      "paired_delta_ci95": {"qwen_minus_base": [0.012097, 0.040161]}
+    }
+  },
+  "reading_notes": [
+    "predict_s — секунды для всех тестовых кандидатов; public_ndcg — только для публичной части Kaggle. Время скачивания и распаковки данных отдельно не измеряли.",
+    "CSV SHA-256 — локальные хеши, не контрольные суммы, выданные Kaggle.",
+    "Парные 95%-е интервалы получены бутстрэпом по запросам. Внешняя проверка и внутренняя проверка Qwen — разные выборки.",
+    "Суммарный PSS дерева процессов и maxrss GNU time — разные измерения оперативной памяти. Пик выделенной PyTorch видеопамяти не включает резерв и драйвер и не задаёт минимальный объём видеопамяти."
+  ]
+}
