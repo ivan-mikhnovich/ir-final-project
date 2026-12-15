@@ -130,7 +130,7 @@ def cover(d):
     d.text(50, 324, 'качество и время расчёта.', size=22, color=TEAL, bold=True)
     d.line(50, 395, 114, 395, color=TEAL, width=3)
     d.text(50, 413, 'Иван Михнович', size=19, bold=True)
-    d.text(50, 444, 'Защита проекта  ·  9 декабря 2026', size=15, color=MUTED)
+    d.text(50, 444, 'Защита проекта  ·  16 декабря 2026', size=15, color=MUTED)
 
     d.gradient(565, 84, 347, 377, [NAVY, '#124A83', '#007C81'])
     d.text(593, 116, 'ОДИН ЗАПРОС', size=13, color='#B9F0ED', bold=True)
@@ -172,7 +172,7 @@ def evaluation(d):
     d.text(48, 449, 'Корпус: 1 258 656 документов.', size=15, color=MUTED)
 
 
-def lexical(d):
+def lexical(d, outer):
     d.start('Magnum Opus: перенос решения из ДЗ №2', 'ПОСЫЛКА 01   /   ЛЕКСИКА')
     d.text(48, 129, 'Так я в шутку назвал своё лучшее решение в публичной таблице ДЗ №2.', size=19)
     d.text(48, 158, 'На закрытой части той домашней работы оно заметно опустилось в рейтинге.', size=18, color=MUTED)
@@ -190,10 +190,13 @@ def lexical(d):
     d.box(760, 262, 152, 78, fill=NAVY)
     d.text(836, 279, 'Сумма', size=23, bold=True, align='center', color=WHITE)
     d.text(836, 312, 'двух BM25F', size=15, align='center', color='#D5EBFF')
-    d.text(48, 448, 'На публичном тесте проекта запас над ориентиром — всего 0,00337.', size=19, color=NAVY, bold=True)
+    delta = outer['ndcg']['magnum'] - outer['ndcg']['magnum_50_50']
+    gain = f'{delta:+.5f}'.replace('.', ',')
+    d.text(48, 448, f'Проверка: {gain} к смеси 50/50. Убедительного выигрыша нет.',
+           size=19, color=NAVY, bold=True, max_width=864)
 
 
-def neural(d):
+def neural(d, check):
     d.start('Qwen учится выбирать из пары', 'ПОСЫЛКА 02   /   НЕЙРОСЕТЬ')
     d.text(48, 126, 'Пример запроса: «Как вернуть билет?»', size=21, bold=True, color=NAVY)
     for y, title, caption, tint, color in (
@@ -215,15 +218,18 @@ def neural(d):
     d.text(770, 221, 'Цель:', size=17, color=MUTED)
     d.text(770, 257, 's+ > s−', size=28, color=NAVY, bold=True)
     d.line(48, 379, 912, 379)
-    for x, value, label in ((48, '8 192 токена', 'запрос и документ вместе'), (370, '1 000 шагов', 'обработано 8 000 пар'),
-                            (646, 'Один документ', 'на входе при предсказании')):
-        d.text(x, 400, value, size=22, color=NAVY, bold=True)
-        d.text(x, 438, label, size=16, color=MUTED)
+    delta = check['ndcg']['qwen'] - check['ndcg']['base']
+    for x, value, label in ((48, 'До 8 192 токенов', 'весь вход с инструкцией'),
+                            (349, '1 000 шагов', 'обработано 8 000 пар'),
+                            (618, f'{delta:+.4f} nDCG@10'.replace('.', ','), f'к базе на {check["queries"]} запросах')):
+        d.text(x, 400, value, size=22, color=TEAL if x == 618 else NAVY, bold=True, max_width=290)
+        d.text(x, 438, label, size=16, color=MUTED, max_width=290)
 
 
 def boosting(d):
     d.start('CatBoost: 168 признаков без нейросети', 'ПОСЫЛКА 03   /   БУСТИНГ НА CPU')
-    d.text(48, 127, 'Какие свойства отличают подходящий документ от остальных?', size=19)
+    d.text(48, 127, 'Цель — полезность 2ᵍ − 1. Оценкам от нуля до трёх соответствуют 0, 1, 3 и 7.', size=19,
+           max_width=864)
     groups = ((53, 'Слова и основы', 'BM25F, фразы', BLUE), (40, 'Документ и URL', 'заголовок, адрес', '#4774A1'),
               (8, 'Другие кандидаты', 'сходство внутри списка', '#927045'), (67, 'Статистика оценок', 'слова, сайты, разделы', TEAL))
     x = 48
@@ -256,17 +262,18 @@ def quality_chart(data):
         return 180 + (score - .58) * (420 / .09)
 
     label(18, 235, 'Метод', 14, MUTED, True)
-    label(180, 235, 'Публичный nDCG@10', 15, NAVY, True)
-    label(844, 235, 'Время до записи CSV', 15, NAVY, True, 'end')
+    label(180, 235, 'nDCG@10 · закрытая часть Kaggle', 15, NAVY, True)
+    label(844, 235, 'CSV · весь тест', 15, NAVY, True, 'end')
     for t in (.58, .60, .62, .64, .66):
         x = xpos(t)
         chart.add(Line(x, 56, x, 203, strokeColor=col('#D9E5EE'), strokeWidth=.9))
         label(x, 36, f'{t:.2f}'.replace('.', ','), 13, MUTED, align='middle')
-    b = xpos(data['baseline_public'])
+    baseline = data['baseline_private']
+    b = xpos(baseline)
     chart.add(Line(b, 55, b, 203, strokeColor=col('#97623C'), strokeWidth=2, strokeDashArray=[4, 3]))
     for y, key, name, color in ((178, 'magnum', 'Magnum Opus', '#4E7196'), (126, 'qwen', 'Qwen + LoRA', BLUE), (74, 'boost', 'CatBoost', TEAL)):
         m = data['methods'][key]
-        value = m['public_ndcg']
+        value = m['private_ndcg']
         label(18, y - 6, name, 17, color, True)
         chart.add(Circle(xpos(value), y, 7, fillColor=col(color), strokeColor=col(WHITE), strokeWidth=1.3))
         label(692, y - 6, f'{value:.5f}'.replace('.', ','), 18, color, True, 'end')
@@ -276,23 +283,27 @@ def quality_chart(data):
         label(844, y - 4, time, 17, NAVY, True, 'end')
         label(844, y - 21, 'RTX 3090' if key == 'qwen' else 'CPU', 12, MUTED, align='end')
     chart.add(Line(18, 14, 42, 14, strokeColor=col('#97623C'), strokeWidth=2, strokeDashArray=[4, 3]))
-    label(49, 9, 'BM25F преподавателя: ' + f'{data["baseline_public"]:.5f}'.replace('.', ','), 14, MUTED)
+    label(49, 9, f'BM25F преподавателя: {baseline:.5f}'.replace('.', ','), 14, MUTED)
     return chart
 
 
-def results(d, chart):
+def results(d, chart, board):
     d.start('Сколько стоит выигрыш в качестве?', 'РЕЗУЛЬТАТ   /   ТРИ ПОСЫЛКИ')
-    d.text(48, 127, 'Один и тот же тест: 2 000 запросов, 63 546 пар «запрос — документ».', size=19)
+    d.text(48, 127, f'Qwen: {board["rank"]}-е место из {board["teams"]} команд. Время — для всех 63 546 кандидатов.',
+           size=19, max_width=864)
     renderPDF.draw(chart, d.c, 48, H - 166 - chart.height)
-    d.text(48, 450, 'Qwen читал готовые токены; CPU-методы — исходные файлы. Срез Kaggle на 05.12.2026.', size=15, color=MUTED)
+    d.text(48, 450, 'Qwen работал с готовыми токенами. Оба метода на CPU читали исходные тексты.', size=16, color=MUTED)
 
 
-def decision(d):
-    d.start('Для воспроизведения выбираю CatBoost', 'ВЫВОД   /   КОД И ВЕСА')
+def decision(d, data):
+    d.start('Qwen точнее, CatBoost быстрее', 'ВЫВОД   /   КОД И ВЕСА')
+    boost = data['methods']['boost']
+    gain = boost['private_ndcg'] - data['baseline_private']
+    ratio = data['methods']['qwen']['predict_s'] / boost['predict_s']
     d.gradient(48, 134, 520, 251, [NAVY, '#125C77'])
-    d.text(72, 158, 'БЫСТРЫЙ ВАРИАНТ ДЛЯ ПРОВЕРКИ', size=13, color='#B0EFDF', bold=True)
-    d.text(72, 199, '+0,04504 к BM25F', size=29, color=WHITE, bold=True)
-    d.text(72, 243, 'без видеокарты', size=29, color=WHITE, bold=True)
+    d.text(72, 158, 'БЫСТРАЯ ПРОВЕРКА   /   CATBOOST НА CPU', size=13, color='#B0EFDF', bold=True)
+    d.text(72, 199, f'{gain:+.5f} к BM25F'.replace('.', ','), size=29, color=WHITE, bold=True)
+    d.text(72, 246, f'Почти в {ratio:.0f} раз быстрее Qwen', size=22, color=WHITE, bold=True, max_width=468)
     d.line(72, 307, 540, 307, color='#6E9FB7', width=1)
     d.text(72, 329, 'make predict-boost', size=22, color=WHITE, bold=True)
     d.box(589, 134, 323, 251, fill=WHITE, stroke=LINE)
@@ -319,15 +330,18 @@ def main():
     })
     svg.doc.getElementsByTagName('title')[0].firstChild.nodeValue = 'Качество и время трёх посылок'
     svg.doc.getElementsByTagName('desc')[0].firstChild.nodeValue = (
-        'Публичный nDCG@10 и время расчёта полного теста VK MARCO на CPU или RTX 3090.'
+        'nDCG@10 на закрытой части Kaggle и время расчёта полного теста VK MARCO на CPU или RTX 3090.'
     )
     renderSVG.draw(chart, svg, 0, 0)
     svg.save(str(HERE / 'quality-time.svg'))
     d = Deck()
-    for fn in (cover, evaluation, lexical, neural, boosting):
-        fn(d)
-    results(d, chart)
-    decision(d)
+    cover(d)
+    evaluation(d)
+    lexical(d, data['validation']['outer'])
+    neural(d, data['validation']['qwen_inner_confirmation'])
+    boosting(d)
+    results(d, chart, data['leaderboard'])
+    decision(d, data)
     appendix.build(d)
     if d.page != MAIN + RESERVE:
         raise ValueError(f'Expected {MAIN} main and {RESERVE} reserve slides, got {d.page}.')

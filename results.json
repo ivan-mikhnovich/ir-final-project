@@ -1,11 +1,16 @@
 {
   "baseline_public": 0.59154,
+  "baseline_private": 0.59422,
+  "leaderboard": {
+    "url": "https://www.kaggle.com/competitions/search-project-vk-ir-hse-fall-2026/leaderboard",
+    "checked": "2026-12-15", "baseline_entry": "bm25f.csv", "rank": 12, "teams": 34
+  },
   "metric": "mean nDCG@10 by query; gain = 2^rel - 1",
   "test": {"queries": 2000, "candidates": 63546},
-  "private_scores_as_of_2026_12_05": null,
   "methods": {
     "magnum": {
       "public_ndcg": 0.59491,
+      "private_ndcg": 0.59750,
       "predict_s": 119.62,
       "kaggle_ref": 58795827,
       "csv_sha256": "d3bd13090e8331e060d1535aff7f430ea8a7a955d9548bf95f02a108e1860c58",
@@ -22,6 +27,7 @@
     },
     "qwen": {
       "public_ndcg": 0.65584,
+      "private_ndcg": 0.65972,
       "predict_s": 12604.67,
       "kaggle_ref": 58890295,
       "csv_sha256": "bcc5df24e598c6967f96dde68fb18c8a8842017141c97363cb352c7bc41cad9d",
@@ -37,6 +43,7 @@
     },
     "boost": {
       "public_ndcg": 0.63658,
+      "private_ndcg": 0.63610,
       "predict_s": 131.97,
       "kaggle_ref": 58912165,
       "csv_sha256": "33fd0f5b746cf13c14104ecefa0d25c5e4cea1a32a8eb13808bcb5e2b734fb66",
@@ -52,19 +59,23 @@
     }
   },
   "validation": {
+    "paired_bootstrap": {"unit": "query", "resamples": 10000, "percentiles": [2.5, 97.5]},
     "outer": {
       "split_seed": 42, "development_queries": 11634, "holdout_queries": 2909, "holdout_candidates": 92285,
       "ndcg": {"bm25f": 0.589623, "magnum_50_50": 0.594758, "magnum": 0.594996, "boost": 0.635970},
+      "boost_vs_bm25f": {"wins": 1711, "ties": 79, "losses": 1119},
       "paired_delta_ci95": {"magnum_minus_magnum_50_50": [-0.001581, 0.002064], "boost_minus_bm25f": [0.040511, 0.052215], "boost_minus_magnum": [0.035428, 0.046528]}
     },
     "qwen_inner_confirmation": {
       "queries": 256, "candidates": 8180,
       "ndcg": {"base": 0.627864, "qwen": 0.653743},
+      "adapter_vs_base": {"wins": 134, "ties": 15, "losses": 107},
       "paired_delta_ci95": {"qwen_minus_base": [0.012097, 0.040161]}
     }
   },
   "reading_notes": [
-    "predict_s — секунды для всех тестовых кандидатов; public_ndcg — только для публичной части Kaggle. Время скачивания и распаковки данных отдельно не измеряли.",
+    "private_ndcg — итог Kaggle на закрытой части, public_ndcg — на публичной. В число команд не входит строка bm25f.csv.",
+    "predict_s — секунды для всех тестовых кандидатов. Время скачивания и распаковки данных отдельно не измеряли.",
     "CSV SHA-256 — локальные хеши, не контрольные суммы, выданные Kaggle.",
     "Парные 95%-е интервалы получены бутстрэпом по запросам. Внешняя проверка и внутренняя проверка Qwen — разные выборки.",
     "Суммарный PSS дерева процессов и maxrss GNU time — разные измерения оперативной памяти. Пик выделенной PyTorch видеопамяти не включает резерв и драйвер и не задаёт минимальный объём видеопамяти."

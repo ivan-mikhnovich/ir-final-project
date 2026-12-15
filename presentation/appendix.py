@@ -33,7 +33,7 @@ def _ndcg(d):
                    align='center', max_width=88)
         d.text(604, y + 14, expression, size=19, color=_NAVY, max_width=166)
         d.text(907, y + 13, value, size=20, bold=True, color=_NAVY, align='right', max_width=137)
-    d.text(48, 339, 'Вклад на месте r: (2^g − 1) / log₂(r + 1). Учитываем не более десяти мест.',
+    d.text(48, 339, 'Вклад на месте r: (2ᵍ − 1) / log₂(r + 1). Учитываем не более десяти мест.',
            size=17, color=_MUTED, max_width=864)
     d.box(48, 386, 864, 67, fill=_MINT)
     d.text(67, 406, 'nDCG@10 = DCG / идеальный DCG', size=21, bold=True, color=_NAVY, max_width=504)
@@ -54,8 +54,8 @@ def _losses(d):
     d.text(66, 256, 'Нужный порядок: s(А) > s(Б)', size=19, color=_NAVY, max_width=388)
     d.text(66, 289, 'Потеря: w · softplus(s(Б) − s(А))', size=18, bold=True,
            color=_NAVY, max_width=388)
-    d.text(66, 344, 'Вес пары пропорционален 2^3 − 2^1.', size=16, color=_MUTED, max_width=388)
-    d.text(506, 256, 'Цель: 2^g − 1', size=19, color=_NAVY, max_width=388)
+    d.text(66, 344, 'Вес пары пропорционален 2³ − 2¹ = 6.', size=16, color=_MUTED, max_width=388)
+    d.text(506, 256, 'Цель: 2ᵍ − 1', size=19, color=_NAVY, max_width=388)
     d.text(506, 289, 'А → 7       Б → 1', size=21, bold=True, color=_NAVY, max_width=388)
     d.text(506, 344, 'Взвешенная регрессия, критерий RMSE.', size=16, color=_MUTED, max_width=388)
     d.text(48, 406, 'Обе модели сортируют по непрерывному баллу s, а не по классу.',
@@ -90,8 +90,8 @@ def _folds(d):
     d.line(251, 451, 265, 451, color=_AMBER, width=3)
     d.text(278, 441, 'исключаем', size=16, color=_MUTED)
     d.box(528, 166, 384, 285, fill=_MINT)
-    d.text(548, 186, 'Пример: доля релевантных', size=21, bold=True, color=_TEAL, max_width=344)
-    d.text(548, 216, 'документов с того же хоста', size=20, color=_NAVY, max_width=344)
+    d.text(548, 186, 'Пример: сглаженная доля', size=20, bold=True, color=_TEAL, max_width=344)
+    d.text(548, 216, 'оценок ≥ 2 у того же хоста', size=19, color=_NAVY, max_width=344)
     d.text(548, 265, 'Для группы 3', size=17, color=_TEAL, bold=True, max_width=344)
     d.text(548, 292, 'Считаем по группам 1, 2, 4 и 5.', size=17, color=_NAVY, max_width=344)
     d.line(548, 328, 892, 328, color=_BORDER)
@@ -122,7 +122,7 @@ def _validation(d):
     d.text(506, 353, '95%-й интервал: [+0,012097; +0,040161]', size=16, color=_NAVY, max_width=388)
     d.text(48, 413, 'Сравниваем методы внутри панели, где запросы одни и те же.', size=20, color=_NAVY,
            bold=True, max_width=864)
-    d.text(48, 443, 'Единая шкала для трёх посылок — публичный тест Kaggle, а не эти локальные выборки.',
+    d.text(48, 443, 'Итог всех трёх посылок сравниваем на закрытой части Kaggle.',
            size=17, color=_MUTED, max_width=864)
 
 
@@ -134,7 +134,7 @@ def _reproduction(d):
         (48, 'Сохранённая модель', _TEAL, _MINT, 'make predict-boost', 'CSV для 63 546 кандидатов',
          'data/submission-boost.csv', '131,97 с'),
         (488, 'Обучение с нуля', _BLUE, _SKY, 'make train-boost', 'Новая модель и таблицы статистики',
-         'data/models/boost-trained/', '309,62 с'),
+         'data/models/boost-trained/', '≈ 5 мин'),
     ):
         d.box(x, 169, 424, 195, fill=fill)
         d.text(x + 18, 185, heading, size=20, bold=True, color=color, max_width=388)
@@ -143,11 +143,12 @@ def _reproduction(d):
         d.arrow(x + 29, 264, x + 29, 285, color=color, width=2)
         d.text(x + 18, 296, file_label, size=16, color=_MUTED, max_width=388)
         d.text(x + 18, 322, artifact, size=18, color=_NAVY, max_width=388)
-    d.text(48, 382, 'Ryzen 9 5950X, восемь процессов. Замер 309,62 с включает проверку на отложенных запросах.',
+    d.text(48, 380, 'Ryzen 9 5950X, восемь процессов. Исходный замер обучения (309,62 с) включал проверку.',
            size=16, color=_NAVY, max_width=864)
-    d.line(48, 418, 912, 418, color=_BORDER)
-    d.text(48, 433, 'Для сравнения: Qwen на RTX 3090 обрабатывал уже токенизированный тест около 3 ч 30 мин.',
-           size=17, color=_MUTED, max_width=864)
+    d.text(48, 409, 'make train-boost только обучает. Чтобы получить CSV с новой моделью:',
+           size=16, color=_MUTED, max_width=864)
+    d.text(48, 438, 'make predict-boost BOOST_MODEL=data/models/boost-trained',
+           size=17, bold=True, color=_TEAL, max_width=864)
 
 
 def build(d):
