@@ -1,6 +1,6 @@
 # VK MARCO: переранжирование поисковой выдачи
 
-Иван Михнович · Kaggle: [ivanmikhnovich](https://www.kaggle.com/ivanmikhnovich) · [Условие проекта](https://github.com/RuslanAllayarov/ir-course-hse-2026/tree/main/project) · [Слайды защиты (PDF)](presentation/slides.pdf) · [Отчёт с графиком и сравнением на валидации](REPORT.md)
+Иван Михнович · Kaggle: [ivanmikhnovich](https://www.kaggle.com/ivanmikhnovich) · [Условие проекта](https://github.com/RuslanAllayarov/ir-course-hse-2026/tree/main/project) · [Ноутбук защиты](notebook/defense.ipynb) · [Слайды (PDF)](presentation/slides.pdf) · [Отчёт](REPORT.md)
 
 Для каждого запроса уже известны документы-кандидаты. `solution.py` записывает числовой балл для каждого кандидата. Kaggle сортирует документы внутри запроса и оценивает первую десятку.
 
@@ -36,5 +36,16 @@ make predict-boost
 **После прерывания Qwen** повторите ту же команду с теми же входами, путями и GPU. `make train-qwen` продолжит с последнего сохранённого шага в `training.pt`. Программа сохраняет состояние каждые десять шагов. `make predict-qwen` пропустит уже записанные в SQLite пакеты прогнозов. Незавершённую токенизацию программа начнёт заново.
 
 В [results.json](results.json) приведены номера посылок, границы замеров и SHA-256 исходных CSV. Сравните их с выводом `sha256sum data/submission-*.csv`. Для Qwen побайтное совпадение зависит от GPU и округления в BF16.
+
+## Материалы защиты
+
+[Ноутбук](notebook/defense.ipynb) уже выполнен. Для просмотра не нужны данные или GPU. Для повторного запуска распакуйте данные в `data/` и выполните из корня проекта:
+
+```bash
+uv run --isolated --locked --group boost --with jupytext --with ipykernel --with nbconvert \
+  jupytext --to ipynb --execute notebook/defense.py
+```
+
+Команда заново обучает оба CPU-метода и создаёт их CSV в новом каталоге `data/defense-*`. Qwen не запускается. Для него ноутбук сопоставляет [сохранённые прогнозы](notebook/qwen-validation.csv) с обучающей разметкой по `QueryId` и `DocumentId`. Столбцы `base` и `lora` содержат баллы до и после дообучения. Это 8 180 кандидатов для 256 проверочных запросов, не тест Kaggle.
 
 **Пересобрать слайды и график:** `uv run --script presentation/build.py`. Для сборки нужны `fontconfig` и DejaVu Sans; для просмотра готового PDF они не нужны. TeX не используется.
