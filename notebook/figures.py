@@ -62,7 +62,7 @@ class Panel:
                             height=self.image.height // SCALE, alt=description))
 
 
-def task(development, holdout, test, candidates):
+def task(train, validation, test, candidates):
     p = Panel(278)
     p.box(0, 0, 350, 187, NAVY, 18)
     p.dot(45, 39, 12, '#7FDDD4')
@@ -83,13 +83,13 @@ def task(development, holdout, test, candidates):
             p.text(left+10, top, name, 18, ink, grade == 3, limit=174)
             p.dot(left+207, top, 14, WHITE)
             p.text(left+207, top, str(grade), 17, ink, True, 'm')
-    for i, (n, label) in enumerate([(development, 'разработка'), (holdout, 'проверка'),
-                                    (test, 'тестовых запросов'), (candidates, 'пар в тесте')]):
+    for i, (n, label) in enumerate([(train, 'Train · запросы'), (validation, 'Validation · запросы'),
+                                    (test, 'Test · запросы'), (candidates, 'Test · пары')]):
         x = 25 + i*239
         p.text(x, 218, count(n), 25, TEAL if i < 2 else NAVY, True)
         p.text(x, 252, label, 17, MUTED)
     p.show('Запрос о возврате билета. Страница с оценкой три обгоняет страницу с оценкой два. ' +
-           f'В тесте {test} запросов и {candidates} пар.')
+           f'Train: {train} запросов. Validation: {validation} запросов. Test: {test} запросов и {candidates} пар.')
 
 
 def lexical(weight, outer):
@@ -101,7 +101,7 @@ def lexical(weight, outer):
     p.text(39, 86, f'{1-weight:.0%}  ·  слова', 20, WHITE, True)
     p.text(split+19, 86, f'{weight:.0%}  ·  основы слов', 21, WHITE, True)
     scores = outer['ndcg']
-    p.text(25, 143, f'Внешняя проверка  /  {count(outer["holdout_queries"])} запросов', 17, MUTED, True)
+    p.text(25, 143, f'Validation  /  {count(outer["holdout_queries"])} запросов', 17, MUTED, True)
     for i, (label, key) in enumerate([('BM25F', 'bm25f'), ('Смесь 50/50', 'magnum_50_50'),
                                       ('Смесь 20/80', 'magnum')]):
         x = 25 + 312*i
@@ -134,10 +134,12 @@ def pairwise(margin, loss, checkpoint, rank):
     p.text(594, 45, 'Qwen3-Reranker · 0.6B', 22, WHITE, True)
     p.text(594, 88, f'LoRA  /  ранг {rank}', 21, '#91EDDC', True)
     p.text(594, 122, f'До {count(checkpoint["max_length"])} токенов на вход', 19, WHITE)
-    p.text(594, 157, f'{count(checkpoint["updates"])} шагов  ·  8 000 пар', 19, WHITE)
+    steps, pairs_per_step = checkpoint['updates'], 8
+    p.text(594, 157, f'{count(steps)} шагов × {pairs_per_step} пар = {count(steps * pairs_per_step)} пар',
+           19, WHITE, True, limit=350)
     p.line([(594, 185), (941, 185)], '#51719F', 1)
-    p.text(594, 219, 'Тест: один документ за раз', 19, '#DBE9FF')
-    p.show('Попарная ошибка убывает с ростом разности баллов. На тесте документ оценивается по отдельности.')
+    p.text(594, 219, 'Test: балл на каждый документ', 19, '#DBE9FF')
+    p.show('Один шаг — один мини-батч из восьми пар. Чем выше балл лучшего документа относительно худшего, тем меньше штраф.')
 
 
 def improvement(base, adapter):

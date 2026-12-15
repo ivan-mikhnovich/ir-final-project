@@ -149,7 +149,7 @@ def cover(d):
 
 
 def evaluation(d):
-    d.start('Один запрос — один список', 'ПОСТАНОВКА   /   ПРОВЕРКА')
+    d.start('Один запрос — один список', 'ПОСТАНОВКА   /   ДАННЫЕ')
     for x, label, detail in ((48, 'Запрос', 'текст пользователя'), (348, 'Кандидаты', 'список уже задан'),
                              (648, 'Первые десять', 'метрика nDCG@10')):
         d.box(x, 137, 264, 96, fill=MINT if x == 648 else ICE)
@@ -161,11 +161,11 @@ def evaluation(d):
     d.box(48, 327, 421, 24, fill=BLUE, radius=6)
     d.box(472, 327, 105, 24, fill='#89C7C8', radius=6)
     d.text(48, 367, '11 634', size=24, bold=True, color=BLUE)
-    d.text(48, 406, 'для разработки моделей', size=16, color=MUTED)
+    d.text(48, 406, 'Train', size=18, color=BLUE, bold=True)
     d.text(472, 367, '2 909', size=24, bold=True, color=TEAL)
-    d.text(472, 406, 'для проверки', size=16, color=MUTED)
+    d.text(472, 406, 'Validation', size=18, color=TEAL, bold=True)
     d.box(639, 278, 273, 164, fill='#F5F8FC', stroke=LINE)
-    d.text(660, 300, 'ОТДЕЛЬНЫЙ ТЕСТ KAGGLE', size=13, color=MUTED, bold=True)
+    d.text(660, 300, 'Test · Kaggle', size=18, color=NAVY, bold=True)
     d.text(660, 335, '2 000 запросов', size=23, color=NAVY, bold=True)
     d.text(660, 380, '63 546 кандидатов', size=18)
     d.text(660, 412, 'Оценок в файлах нет.', size=15, color=MUTED)
@@ -192,7 +192,7 @@ def lexical(d, outer):
     d.text(836, 312, 'двух BM25F', size=15, align='center', color='#D5EBFF')
     delta = outer['ndcg']['magnum'] - outer['ndcg']['magnum_50_50']
     gain = f'{delta:+.5f}'.replace('.', ',')
-    d.text(48, 448, f'Проверка: {gain} к смеси 50/50. Убедительного выигрыша нет.',
+    d.text(48, 448, f'Validation: {gain} к смеси 50/50. Убедительного выигрыша нет.',
            size=19, color=NAVY, bold=True, max_width=864)
 
 
@@ -221,14 +221,14 @@ def neural(d, check):
     delta = check['ndcg']['qwen'] - check['ndcg']['base']
     for x, value, label in ((48, 'До 8 192 токенов', 'весь вход с инструкцией'),
                             (349, '1 000 шагов', 'обработано 8 000 пар'),
-                            (618, f'{delta:+.4f} nDCG@10'.replace('.', ','), f'к базе на {check["queries"]} запросах')):
+                            (618, f'{delta:+.4f} nDCG@10'.replace('.', ','), f'к базе на {check["queries"]} запросах из Train')):
         d.text(x, 400, value, size=22, color=TEAL if x == 618 else NAVY, bold=True, max_width=290)
         d.text(x, 438, label, size=16, color=MUTED, max_width=290)
 
 
 def boosting(d):
     d.start('CatBoost: 168 признаков без нейросети', 'ПОСЫЛКА 03   /   БУСТИНГ НА CPU')
-    d.text(48, 127, 'Цель — полезность 2ᵍ − 1. Оценкам от нуля до трёх соответствуют 0, 1, 3 и 7.', size=19,
+    d.text(48, 127, 'Цель — полезность 2ᵍ − 1. Оценкам 0, 1, 2 и 3 соответствуют 0, 1, 3 и 7.', size=19,
            max_width=864)
     groups = ((53, 'Слова и основы', 'BM25F, фразы', BLUE), (40, 'Документ и URL', 'заголовок, адрес', '#4774A1'),
               (8, 'Другие кандидаты', 'сходство внутри списка', '#927045'), (67, 'Статистика оценок', 'слова, сайты, разделы', TEAL))
@@ -314,7 +314,7 @@ def decision(d, data):
     d.link(589, 134, 323, 251)
     d.text(48, 410, 'К вопросам:', size=15, color=MUTED, bold=True)
     for i, (x, w, label) in enumerate(((48, 133, 'А1  Метрика'), (193, 128, 'А2  Потери'), (333, 138, 'А3  Утечка'),
-                                       (483, 156, 'А4  Проверка'), (651, 132, 'А5  Запуск'))):
+                                       (483, 156, 'А4  Выборки'), (651, 132, 'А5  Запуск'))):
         d.box(x, 436, w, 32, fill=ICE, radius=8)
         d.text(x + w / 2, 444, label, size=14, color=BLUE, align='center', bold=True)
         d.link(x, 434, w, 36, page=MAIN + i + 1)

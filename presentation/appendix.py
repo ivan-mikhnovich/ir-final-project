@@ -101,9 +101,9 @@ def _folds(d):
 
 
 def _validation(d):
-    d.start('Какие результаты можно сравнивать?', 'Проверка · средняя nDCG@10 по запросам', appendix=True)
-    panels = ((48, _SKY, _BLUE, 'Внешняя проверка', '2 909 запросов'),
-              (488, _MINT, _TEAL, 'Внутренняя проверка Qwen', '256 новых запросов'))
+    d.start('Какие результаты можно сравнивать?', 'Выборки · средняя nDCG@10 по запросам', appendix=True)
+    panels = ((48, _SKY, _BLUE, 'Validation', '2 909 запросов'),
+              (488, _MINT, _TEAL, 'Qwen до и после LoRA', 'Отложили 256 запросов из Train'))
     for x, fill, accent, heading, count in panels:
         d.box(x, 125, 424, 268, fill=fill)
         d.text(x + 18, 143, heading, size=22, color=accent, bold=True, max_width=388)
@@ -122,7 +122,7 @@ def _validation(d):
     d.text(506, 353, '95%-й интервал: [+0,012097; +0,040161]', size=16, color=_NAVY, max_width=388)
     d.text(48, 413, 'Сравниваем методы внутри панели, где запросы одни и те же.', size=20, color=_NAVY,
            bold=True, max_width=864)
-    d.text(48, 443, 'Итог всех трёх посылок сравниваем на закрытой части Kaggle.',
+    d.text(48, 443, 'Все три посылки сравниваем на закрытой части Test в Kaggle.',
            size=17, color=_MUTED, max_width=864)
 
 
@@ -143,7 +143,7 @@ def _reproduction(d):
         d.arrow(x + 29, 264, x + 29, 285, color=color, width=2)
         d.text(x + 18, 296, file_label, size=16, color=_MUTED, max_width=388)
         d.text(x + 18, 322, artifact, size=18, color=_NAVY, max_width=388)
-    d.text(48, 380, 'Ryzen 9 5950X, восемь процессов. Исходный замер обучения (309,62 с) включал проверку.',
+    d.text(48, 380, 'Ryzen 9 5950X, 8 процессов. Исходный замер обучения (309,62 с) включал проверку.',
            size=16, color=_NAVY, max_width=864)
     d.text(48, 409, 'make train-boost только обучает. Чтобы получить CSV с новой моделью:',
            size=16, color=_MUTED, max_width=864)

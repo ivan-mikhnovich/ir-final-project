@@ -1,5 +1,7 @@
 /data/
 /.venv/
+/.venv-notebook/
+.ipynb_checkpoints/
 __pycache__/
 /presentation/speech.md
 /presentation/local/

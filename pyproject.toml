@@ -15,6 +15,12 @@ boost = [
     "rapidfuzz==3.14.3",
 ]
 
+notebook = [
+    { include-group = "boost" },
+    "ipykernel>=7,<8",
+    "jupyterlab>=4,<5",
+]
+
 qwen = [
     "accelerate>=1.10,<2",
     "peft>=0.17,<1",

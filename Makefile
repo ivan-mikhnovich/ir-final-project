@@ -1,4 +1,4 @@
-.DEFAULT_GOAL := help
+.DEFAULT_GOAL := jupyter
 
 UV ?= uv
 DATA ?= data
@@ -14,10 +14,31 @@ QWEN_MODEL ?= models/qwen3-reranker-0.6b-step1000
 QWEN_TRAIN_MODEL ?= data/models/qwen-trained
 QWEN_SUBMISSION ?= data/submission-qwen.csv
 
+.PHONY: jupyter venv register-kernel unregister-kernel clean
 .PHONY: help sync sync-boost sync-qwen train-magnum predict-magnum train-boost predict-boost train-qwen predict-qwen requirements
 
+jupyter: register-kernel
+	.venv-notebook/bin/jupyter-lab --ServerApp.root_dir=. \
+	  --ServerApp.jpserver_extensions=notebook=False --LabApp.extension_manager=readonly \
+	  notebook/notebook.ipynb $(JUPYTER_ARGS)
+
+venv:
+	UV_PROJECT_ENVIRONMENT=.venv-notebook $(UV) sync --locked --no-default-groups --group notebook
+
+register-kernel: venv
+	.venv-notebook/bin/python -m ipykernel install --sys-prefix --name vk-marco --display-name "VK MARCO (Python 3.12)"
+
+unregister-kernel:
+	rm -rf -- .venv-notebook/share/jupyter/kernels/vk-marco
+
+clean:
+	rm -rf -- .venv-notebook
+
 help:
-	@printf '%s\n' 'sync / sync-boost / sync-qwen     Install locked dependencies for one method.' \
+	@printf '%s\n' 'jupyter (default)          Open the executed notebook in JupyterLab.' \
+	  'venv / register-kernel / unregister-kernel    Manage the local notebook environment and kernel.' \
+	  'clean                      Remove only .venv-notebook.' \
+	  'sync / sync-boost / sync-qwen     Install locked dependencies for one method.' \
 	  'train-magnum / train-boost / train-qwen       Train and save a ranker.' \
 	  'predict-magnum / predict-boost / predict-qwen Write a submission CSV; never upload it.' \
 	  'requirements               Export the complete locked runtime for pip.'
